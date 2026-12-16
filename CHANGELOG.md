@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- Every request to Zenrows now carries the header `X-ZenRows-Client: vercel`, so Zenrows can count the traffic these tools send. It does not turn on `custom_headers` and is never forwarded to the target site, so what the target sees does not change.
+- Requires `zenrows` 2.8.0 or later, which adds the `client` option that sends that header.
+
 ## [0.2.1] - 2026-10-21
 
 ### Fixed

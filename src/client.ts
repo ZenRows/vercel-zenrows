@@ -13,6 +13,8 @@ export function createClient(options: ZenrowsToolsOptions): ZenRows {
   return new ZenRows(options.apiKey, {
     concurrency: options.concurrency,
     retries: options.retries,
+    // Sent as X-ZenRows-Client, so Zenrows can count this integration's traffic.
+    client: "vercel",
   });
 }
 
